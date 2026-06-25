@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Anum Ishfaq logo">
+  <defs>
+    <linearGradient id="aiGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff2e9a"/>
+      <stop offset=".52" stop-color="#c026d3"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="aiShine" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#aiGrad)"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#aiShine)"/>
+
+  <!-- A monogram -->
+  <path d="M18 47 L31 17 a1.6 1.6 0 0 1 2.9 0 L47 47"
+        fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="24" y1="39" x2="41" y2="39" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- dot = tittle of "i" -->
+  <circle cx="32.5" cy="11.5" r="3.2" fill="#ffffff"/>
+</svg>
