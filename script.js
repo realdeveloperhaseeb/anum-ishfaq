@@ -258,4 +258,61 @@
     });
   })();
 
+  /* ---------- Lightbox (full portfolio) ---------- */
+  (function () {
+    var lb = document.getElementById("lightbox");
+    if (!lb) return;
+    var figs = Array.prototype.slice.call(document.querySelectorAll(".mfig"));
+    var img = document.getElementById("lbImg");
+    var caption = document.getElementById("lbCaption");
+    var stage = document.getElementById("lbStage");
+    var btnClose = document.getElementById("lbClose");
+    var btnPrev = document.getElementById("lbPrev");
+    var btnNext = document.getElementById("lbNext");
+    var current = 0;
+
+    function show(i) {
+      current = (i + figs.length) % figs.length;
+      var fig = figs[current];
+      var src = fig.querySelector("img").getAttribute("src");
+      var title = fig.getAttribute("data-title") || "";
+      img.setAttribute("src", src);
+      img.setAttribute("alt", title);
+      caption.innerHTML = title + " <span>· " + (current + 1) + " / " + figs.length + "</span>";
+      if (stage) stage.scrollTop = 0;
+    }
+
+    function open(i) {
+      show(i);
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function close() {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    figs.forEach(function (fig, i) {
+      fig.addEventListener("click", function () { open(i); });
+    });
+
+    btnClose.addEventListener("click", close);
+    btnPrev.addEventListener("click", function () { show(current - 1); });
+    btnNext.addEventListener("click", function () { show(current + 1); });
+
+    // click backdrop (not the image/controls) closes
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target === stage) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(current - 1);
+      else if (e.key === "ArrowRight") show(current + 1);
+    });
+  })();
+
 })();
